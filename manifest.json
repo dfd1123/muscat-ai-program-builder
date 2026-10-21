@@ -1,0 +1,31 @@
+{
+  "id": "com.example.muscat-ai-program",
+  "name": "Muscat Ai Program",
+  "version": "1.0.0",
+  "minMuscatVersion": "1.0.0",
+  "author": "Kim Jongwan",
+  "email": "dfd1123@naver.com",
+  "description": {
+    "en": "Chat with Claude to build Muscat programs"
+  },
+  "icons": "assets/icon.svg",
+  "targetModels": "all",
+  "targetCategorys": "all",
+  "contributes": [
+    {
+      "point": "toolbar",
+      "icon": "assets/icon.svg",
+      "label": {
+        "ko": "Muscat Ai Program",
+        "en": "Muscat Ai Program"
+      },
+      "ui": "content",
+      "opens": "popover"
+    }
+  ],
+  "variables": [],
+  "runtime": {
+    "type": "python",
+    "entry": "main.py"
+  }
+}
