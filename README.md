@@ -6,7 +6,7 @@ Describe the motion you want, by typing or speaking, and the AI builds the robot
 - It never moves the robot. It only builds the program; you run it yourself on the Program page.
 - Before a program goes in, it is checked for syntax, for poses the robot can reach, and for collisions with the robot's own body.
 
-![A program for two arms built from a single request](assets/screenshots/result.png)
+![A program for two arms built from a single request](assets/screenshots/result.en.png)
 
 ## Getting started
 
@@ -18,7 +18,7 @@ Describe the motion you want, by typing or speaking, and the AI builds the robot
 
 If this is your first time, try one of the examples under **Try one of these** on the empty screen. They match the kind of robot that is connected.
 
-![The panel when first opened](assets/screenshots/start.png)
+![The panel when first opened](assets/screenshots/start.en.png)
 
 ## Things to say
 
@@ -63,7 +63,7 @@ When a request needs a real pose, such as "remember where the robot is now and m
 
 While a request is being handled, the panel shows what is happening (calculating the pose, writing the program, checking collisions and syntax, and so on). Requests that need pose calculation take longer.
 
-![A request in progress: steps, elapsed time and the stop button](assets/screenshots/progress.png)
+![A request in progress: steps, elapsed time and the stop button](assets/screenshots/progress.en.png)
 
 - The **Stop** button ends the work and restores the program from before the request.
 - You may close the panel while a request runs. When it finishes, the program goes onto the Program page and a notification appears.

@@ -147,7 +147,7 @@ const en: Strings = {
   message: "Message",
   placeholder: "Describe the motion you want",
   sendHint: "to send",
-  micHint: "hold the mic, speak, release to send",
+  micHint: "hold mic to talk",
   newlineHint: "for a new line",
   holdToTalk: "Hold to talk",
   stop: "Stop",
