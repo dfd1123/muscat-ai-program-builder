@@ -1,0 +1,9 @@
+{
+  "robot_model": "RBY1.2",
+  "urdf": "rby1a",
+  "components": {
+    "C300640": {"be_service": "manipulate", "alias": "Right Arm", "axes": 7, "joints": ["right_arm_0", "right_arm_1", "right_arm_2", "right_arm_3", "right_arm_4", "right_arm_5", "right_arm_6"], "tcp_joints": ["tool_right"]},
+    "C301640": {"be_service": "manipulate", "alias": "Left Arm", "axes": 7, "joints": ["left_arm_0", "left_arm_1", "left_arm_2", "left_arm_3", "left_arm_4", "left_arm_5", "left_arm_6"], "tcp_joints": ["tool_left"]},
+    "C302640": {"be_service": "manipulate", "alias": "Torso", "axes": 8, "joints": ["torso_0", "torso_1", "torso_2", "torso_3", "torso_4", "torso_5", "head_0", "head_1"], "tcp_joints": ["tool_torso"]}
+  }
+}

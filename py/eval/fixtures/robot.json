@@ -1,0 +1,21 @@
+{
+ "robot_model": "C500920",
+ "robot_name": "",
+ "program_id": "6ad82b32ffa55e799a97da54",
+ "be_service": "manipulate",
+ "components": {
+  "C500920": {
+   "be_service": "manipulate",
+   "axes": 7,
+   "joints": [
+    "base",
+    "shoulder",
+    "arm_angle",
+    "elbow",
+    "wrist1",
+    "wrist2",
+    "wrist3"
+   ]
+  }
+ }
+}

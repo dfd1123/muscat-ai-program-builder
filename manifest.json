@@ -1,12 +1,13 @@
 {
-  "id": "com.example.muscat-ai-program",
-  "name": "Muscat Ai Program",
-  "version": "1.0.0",
+  "id": "com.rainbow.ai-program",
+  "name": "AI Program Builder",
+  "version": "1.1.13",
   "minMuscatVersion": "1.0.0",
   "author": "Kim Jongwan",
   "email": "dfd1123@naver.com",
   "description": {
-    "en": "Chat with Claude to build Muscat programs"
+    "ko": "Claude와 채팅해서 Muscat 프로그램을 생성합니다.",
+    "en": "Chat with Claude to build Muscat programs."
   },
   "icons": "assets/icon.svg",
   "targetModels": "all",
@@ -16,16 +17,26 @@
       "point": "toolbar",
       "icon": "assets/icon.svg",
       "label": {
-        "ko": "Muscat Ai Program",
-        "en": "Muscat Ai Program"
+        "ko": "AI 프로그램",
+        "en": "AI Program"
       },
       "ui": "content",
-      "opens": "popover"
+      "opens": "panel"
+    },
+    {
+      "point": "program.monitor",
+      "icon": "assets/icon.svg",
+      "label": {
+        "ko": "AI Program",
+        "en": "AI Program"
+      },
+      "ui": "monitor"
     }
   ],
   "variables": [],
   "runtime": {
     "type": "python",
     "entry": "main.py"
-  }
+  },
+  "installedSize": 30791872
 }

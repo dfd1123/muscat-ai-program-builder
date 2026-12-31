@@ -7,7 +7,19 @@
     "strict": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "lib": ["DOM", "DOM.Iterable", "ESNext"]
+    "lib": [
+      "DOM",
+      "DOM.Iterable",
+      "ESNext"
+    ],
+    "types": [
+      "vite/client"
+    ]
   },
-  "include": ["ui"]
+  "include": [
+    "ui"
+  ],
+  "exclude": [
+    "ui/**/*.test.ts"
+  ]
 }

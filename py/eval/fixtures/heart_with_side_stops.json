@@ -1,0 +1,392 @@
+[
+ {
+  "command": "Task",
+  "component": "C500880",
+  "summary": "Right Arm",
+  "children": [
+   {
+    "command": "Sync",
+    "args": {
+     "option": 0,
+     "flag": "토르소 준비 완료",
+     "select_mode": "Direct"
+    },
+    "summary": "Flag => 토르소 준비 완료"
+   },
+   {
+    "command": "MoveJ",
+    "args": {},
+    "summary": "오른팔 옆으로 들어 올리기",
+    "children": [
+     {
+      "command": "Point",
+      "args": {
+       "robot_model": "$parent.robot_model",
+       "move_type": "$parent.move_type",
+       "input_method": 0,
+       "pnt_para": 100,
+       "pnt_type": 0,
+       "tar_frame": -1,
+       "tar_unit": 0,
+       "tar_values": [
+        -15.81,
+        -160.34,
+        8.64,
+        -103.29,
+        -154.04,
+        88.37,
+        21.39
+       ],
+       "spd_mode": 0,
+       "spd_vel_para": 0.4,
+       "spd_acc_para": 0.1,
+       "tcp_num": -1,
+       "orientation": "$parent.orientation",
+       "running_mode": "$parent.running_mode",
+       "method": 0
+      },
+      "summary": "Absolute, -15.810, -160.340, 8.640, -103.290, -154.040, 88.370, 21.390",
+      "fields": {
+       "funcName": "rb_manipulate_sdk.point.set_point"
+      }
+     }
+    ]
+   },
+   {
+    "command": "MoveJ",
+    "args": {},
+    "summary": "오른팔 머리 위 하트 자세",
+    "children": [
+     {
+      "command": "Point",
+      "args": {
+       "robot_model": "$parent.robot_model",
+       "move_type": "$parent.move_type",
+       "input_method": 0,
+       "pnt_para": 100,
+       "pnt_type": 0,
+       "tar_frame": -1,
+       "tar_unit": 0,
+       "tar_values": [
+        -125.03,
+        -38.84,
+        58.93,
+        -99.08,
+        -119.48,
+        100.0,
+        13.92
+       ],
+       "spd_mode": 0,
+       "spd_vel_para": 0.4,
+       "spd_acc_para": 0.1,
+       "tcp_num": -1,
+       "orientation": "$parent.orientation",
+       "running_mode": "$parent.running_mode",
+       "method": 0
+      },
+      "summary": "Absolute, -125.030, -38.840, 58.930, -99.080, -119.480, 100.000, 13.920",
+      "fields": {
+       "funcName": "rb_manipulate_sdk.point.set_point"
+      }
+     }
+    ]
+   },
+   {
+    "command": "Sync",
+    "args": {
+     "option": 0,
+     "flag": "하트 완성",
+     "select_mode": "Direct"
+    },
+    "summary": "Flag => 하트 완성"
+   },
+   {
+    "command": "Wait",
+    "args": {
+     "second": 3
+    },
+    "summary": "3s",
+    "fields": {
+     "funcName": "rb_program_sdk.wait"
+    }
+   },
+   {
+    "command": "MoveJ",
+    "args": {},
+    "summary": "오른팔 옆으로 펼치기",
+    "children": [
+     {
+      "command": "Point",
+      "args": {
+       "robot_model": "$parent.robot_model",
+       "move_type": "$parent.move_type",
+       "input_method": 0,
+       "pnt_para": 100,
+       "pnt_type": 0,
+       "tar_frame": -1,
+       "tar_unit": 0,
+       "tar_values": [
+        -15.81,
+        -160.34,
+        8.64,
+        -103.29,
+        -154.04,
+        88.37,
+        21.39
+       ],
+       "spd_mode": 0,
+       "spd_vel_para": 0.4,
+       "spd_acc_para": 0.1,
+       "tcp_num": -1,
+       "orientation": "$parent.orientation",
+       "running_mode": "$parent.running_mode",
+       "method": 0
+      },
+      "summary": "Absolute, -15.810, -160.340, 8.640, -103.290, -154.040, 88.370, 21.390",
+      "fields": {
+       "funcName": "rb_manipulate_sdk.point.set_point"
+      }
+     }
+    ]
+   },
+   {
+    "command": "PosHome",
+    "args": {},
+    "summary": "Move-J, Top-Level (Main) Project",
+    "fields": {
+     "funcName": "rb_manipulate_sdk.move.call_move_home"
+    }
+   }
+  ]
+ },
+ {
+  "command": "Task",
+  "component": "C501880",
+  "summary": "Left Arm",
+  "children": [
+   {
+    "command": "Sync",
+    "args": {
+     "option": 0,
+     "flag": "토르소 준비 완료",
+     "select_mode": "Direct"
+    },
+    "summary": "Flag => 토르소 준비 완료"
+   },
+   {
+    "command": "MoveJ",
+    "args": {},
+    "summary": "왼팔 옆으로 들어 올리기",
+    "children": [
+     {
+      "command": "Point",
+      "args": {
+       "robot_model": "$parent.robot_model",
+       "move_type": "$parent.move_type",
+       "input_method": 0,
+       "pnt_para": 100,
+       "pnt_type": 0,
+       "tar_frame": -1,
+       "tar_unit": 0,
+       "tar_values": [
+        -15.74,
+        160.78,
+        -9.04,
+        -103.28,
+        154.18,
+        88.34,
+        -21.6
+       ],
+       "spd_mode": 0,
+       "spd_vel_para": 0.4,
+       "spd_acc_para": 0.1,
+       "tcp_num": -1,
+       "orientation": "$parent.orientation",
+       "running_mode": "$parent.running_mode",
+       "method": 0
+      },
+      "summary": "Absolute, -15.740, 160.780, -9.040, -103.280, 154.180, 88.340, -21.600",
+      "fields": {
+       "funcName": "rb_manipulate_sdk.point.set_point"
+      }
+     }
+    ]
+   },
+   {
+    "command": "MoveJ",
+    "args": {},
+    "summary": "왼팔 머리 위 하트 자세",
+    "children": [
+     {
+      "command": "Point",
+      "args": {
+       "robot_model": "$parent.robot_model",
+       "move_type": "$parent.move_type",
+       "input_method": 0,
+       "pnt_para": 100,
+       "pnt_type": 0,
+       "tar_frame": -1,
+       "tar_unit": 0,
+       "tar_values": [
+        -124.94,
+        38.8,
+        -58.8,
+        -99.08,
+        117.65,
+        100.0,
+        -15.66
+       ],
+       "spd_mode": 0,
+       "spd_vel_para": 0.4,
+       "spd_acc_para": 0.1,
+       "tcp_num": -1,
+       "orientation": "$parent.orientation",
+       "running_mode": "$parent.running_mode",
+       "method": 0
+      },
+      "summary": "Absolute, -124.940, 38.800, -58.800, -99.080, 117.650, 100.000, -15.660",
+      "fields": {
+       "funcName": "rb_manipulate_sdk.point.set_point"
+      }
+     }
+    ]
+   },
+   {
+    "command": "Sync",
+    "args": {
+     "option": 0,
+     "flag": "하트 완성",
+     "select_mode": "Direct"
+    },
+    "summary": "Flag => 하트 완성"
+   },
+   {
+    "command": "Wait",
+    "args": {
+     "second": 3
+    },
+    "summary": "3s",
+    "fields": {
+     "funcName": "rb_program_sdk.wait"
+    }
+   },
+   {
+    "command": "MoveJ",
+    "args": {},
+    "summary": "왼팔 옆으로 펼치기",
+    "children": [
+     {
+      "command": "Point",
+      "args": {
+       "robot_model": "$parent.robot_model",
+       "move_type": "$parent.move_type",
+       "input_method": 0,
+       "pnt_para": 100,
+       "pnt_type": 0,
+       "tar_frame": -1,
+       "tar_unit": 0,
+       "tar_values": [
+        -15.74,
+        160.78,
+        -9.04,
+        -103.28,
+        154.18,
+        88.34,
+        -21.6
+       ],
+       "spd_mode": 0,
+       "spd_vel_para": 0.4,
+       "spd_acc_para": 0.1,
+       "tcp_num": -1,
+       "orientation": "$parent.orientation",
+       "running_mode": "$parent.running_mode",
+       "method": 0
+      },
+      "summary": "Absolute, -15.740, 160.780, -9.040, -103.280, 154.180, 88.340, -21.600",
+      "fields": {
+       "funcName": "rb_manipulate_sdk.point.set_point"
+      }
+     }
+    ]
+   },
+   {
+    "command": "PosHome",
+    "args": {},
+    "summary": "Move-J, Top-Level (Main) Project",
+    "fields": {
+     "funcName": "rb_manipulate_sdk.move.call_move_home"
+    }
+   }
+  ]
+ },
+ {
+  "command": "Task",
+  "component": "C502880",
+  "summary": "Torso",
+  "children": [
+   {
+    "command": "MoveJ",
+    "args": {},
+    "summary": "토르소 기본 자세",
+    "children": [
+     {
+      "command": "Point",
+      "args": {
+       "robot_model": "$parent.robot_model",
+       "move_type": "$parent.move_type",
+       "input_method": 0,
+       "pnt_para": 100,
+       "pnt_type": 0,
+       "tar_frame": -1,
+       "tar_unit": 0,
+       "tar_values": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "spd_mode": 0,
+       "spd_vel_para": 0.4,
+       "spd_acc_para": 0.1,
+       "tcp_num": -1,
+       "orientation": "$parent.orientation",
+       "running_mode": "$parent.running_mode",
+       "method": 0
+      },
+      "summary": "Absolute, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000",
+      "fields": {
+       "funcName": "rb_manipulate_sdk.point.set_point"
+      }
+     }
+    ]
+   },
+   {
+    "command": "Sync",
+    "args": {
+     "option": 0,
+     "flag": "토르소 준비 완료",
+     "select_mode": "Direct"
+    },
+    "summary": "Flag => 토르소 준비 완료"
+   },
+   {
+    "command": "Sync",
+    "args": {
+     "option": 0,
+     "flag": "하트 완성",
+     "select_mode": "Direct"
+    },
+    "summary": "Flag => 하트 완성"
+   }
+  ]
+ },
+ {
+  "command": "Task",
+  "component": "QD-RBY",
+  "summary": "AMR QD-RBY",
+  "children": []
+ }
+]

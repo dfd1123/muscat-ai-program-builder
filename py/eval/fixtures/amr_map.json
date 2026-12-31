@@ -1,0 +1,15 @@
+{
+  "/amr/QD/map/current": {"mapName": "office", "result": "success"},
+  "/amr/QD/map/list": {"mapList": [{"mapName": "office"}, {"mapName": "lab"}], "result": "success"},
+  "/amr/QD/moveStatus": {"pose": {"x": 1.2, "y": -0.5, "rz": 1.5707963}, "curNode": {"id": "N_C", "name": "충전소"}},
+  "/amr/QD/map/getTopology?mapName=office": {"result": "success", "nodes": [
+    {"id": "N_C", "name": "충전소", "type": "GOAL", "pose": {"x": 1.2, "y": -0.5, "rz": 1.5707963}},
+    {"id": "N_LA", "name": "라인 A", "type": "GOAL", "pose": {"x": 6.0, "y": 2.0, "rz": 0}},
+    {"id": "N_LB", "name": "라인 B", "type": "GOAL", "pose": {"x": 6.0, "y": -2.0, "rz": 0}},
+    {"id": "N_W", "name": "창고 입구", "type": "GOAL", "pose": {"x": -4.5, "y": 3.0, "rz": 3.1415927}},
+    {"id": "R_1", "name": "", "type": "ROUTE", "pose": {"x": 3.0, "y": 0.0, "rz": 0}}
+  ]},
+  "/amr/QD/map/getTopology?mapName=lab": {"result": "success", "nodes": [
+    {"id": "N_T", "name": "검사대", "type": "GOAL", "pose": {"x": 2.0, "y": 1.0, "rz": 0}}
+  ]}
+}

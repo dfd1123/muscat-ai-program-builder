@@ -1,0 +1,32 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "preview",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "muscat-pk",
+        "dev:ui",
+        "--robot-ip",
+        "127.0.0.1",
+        "--port",
+        "4180"
+      ],
+      "port": 4180
+    },
+    {
+      "name": "dev",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "muscat-pk",
+        "dev",
+        "--robot-ip",
+        "127.0.0.1",
+        "--port",
+        "4180",
+        "--no-open"
+      ],
+      "port": 4180
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "robot_model": "RBY2",
+  "urdf": "rby2c",
+  "components": {
+    "C500880": {
+      "be_service": "manipulate",
+      "alias": "Right Arm",
+      "axes": 7,
+      "joints": [
+        "r0",
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5",
+        "r6"
+      ],
+      "tcp_joints": [
+        "tool_right"
+      ]
+    },
+    "C501880": {
+      "be_service": "manipulate",
+      "alias": "Left Arm",
+      "axes": 7,
+      "joints": [
+        "l0",
+        "l1",
+        "l2",
+        "l3",
+        "l4",
+        "l5",
+        "l6"
+      ],
+      "tcp_joints": [
+        "tool_left"
+      ]
+    },
+    "C502880": {
+      "be_service": "manipulate",
+      "alias": "Torso",
+      "axes": 5,
+      "joints": [
+        "lt",
+        "t0",
+        "t1",
+        "n0",
+        "n1"
+      ],
+      "tcp_joints": []
+    },
+    "QD-RBY2": {
+      "be_service": "amr",
+      "alias": "AMR",
+      "axes": 0,
+      "joints": [],
+      "tcp_joints": []
+    }
+  }
+}

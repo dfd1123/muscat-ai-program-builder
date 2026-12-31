@@ -1,0 +1,211 @@
+/** Texts by `rb.language`: Korean, English for every other language. */
+
+const ko = {
+  /** sent to the backend with each request, for the texts it writes itself */
+  lang: "ko",
+  /** dates, times and the speech recogniser */
+  locale: "ko-KR",
+
+  ready: "준비됨",
+  connecting: "연결 중…",
+  history: "이전 대화",
+  newChat: "새 대화",
+  updated: "플러그인이 업데이트됐어요. 새로고침하면 새 버전이 열려요.",
+  reload: "새로고침",
+  noHistory: "저장된 대화가 없어요",
+  untitled: "(제목 없음)",
+  messageCount: (n: number) => `메시지 ${n}개`,
+  deleteChat: "대화 삭제",
+
+  introTitle: "어떤 동작을 만들까요?",
+  /** around the word "Program" */
+  intro: ["말로 설명하면 프로그램을 만들어 ", " 페이지에 바로 넣어요. 저장은 Program 페이지에서 하면 돼요."],
+  tryThese: "이렇게 시작해 보세요",
+  suggestions: {
+    waitLog: { label: "대기 · 로그", text: "2초 기다린 다음 로그로 '시작' 남기기" },
+    varLoop: { label: "변수 반복", text: "cnt를 0으로 만들고 10번 반복하면서 1씩 늘리기" },
+    subroutine: { label: "서브루틴", text: "저장된 프로그램을 서브루틴으로 불러와 실행" },
+    shuttle: { label: "반복 이동", text: "P1, P2 핀포인트를 번갈아 3번 반복해서 이동" },
+    homeWait: { label: "홈 · 대기", text: "처음에 홈으로 가고 끝나면 2초 대기" },
+    goal: { label: "목표 이동", text: "맵을 불러오고 위치를 초기화한 뒤 목표 지점으로 이동" },
+    patrol: { label: "순회", text: "두 목표 지점을 번갈아 5번 오가기" },
+    dock: { label: "도킹", text: "작업이 끝나면 충전 스테이션으로 도킹" },
+  },
+  inOrder: { label: "순서대로", text: (a: string, b: string) => `${a} 홈 이동이 끝나면 ${b} 홈 이동` },
+  together: { label: "동시에", text: (names: string) => `${names} 동시에 홈으로 이동` },
+  thenWork: { label: "이동 후 작업", text: (amr: string, arm: string) => `${amr} 목표 지점 이동이 끝나면 ${arm} 홈 이동` },
+
+  currentPose: "현재 자세로",
+  /** what the button above sends to the AI */
+  currentPoseMsg: "로봇을 원하는 위치로 옮겼어요. 지금 위치(관절값·TCP 좌표)를 읽어서 넣어 주세요",
+
+  message: "메시지",
+  placeholder: "원하는 동작을 설명하세요",
+  /** after the Enter key */
+  sendHint: "전송",
+  micHint: "마이크는 말하고 떼면 전송",
+  /** after the Shift+Enter key */
+  newlineHint: "줄바꿈",
+  holdToTalk: "누르고 있는 동안 말하기",
+  stop: "중지",
+  send: "전송",
+
+  listening: "듣고 있어요…",
+  listeningHint: "듣는 중… 손을 떼면 끝나요",
+  releaseWhenDone: "말이 끝나면 손을 떼세요",
+  settling: "마지막 말을 정리하는 중…",
+  micErrors: {
+    "not-allowed": "마이크 사용을 허용해 주세요",
+    "service-not-allowed": "이 브라우저에서는 음성 인식을 쓸 수 없어요",
+    "audio-capture": "마이크를 찾지 못했어요",
+    network: "음성 인식 서버에 연결하지 못했어요",
+  } as Record<string, string>,
+  micOpenFailed: (name: string) => `마이크를 열지 못했어요${name ? ` (${name})` : ""}`,
+  speechError: (code: string) => `음성 인식 오류: ${code}`,
+  speechStartFailed: (why: string) => `음성 인식을 시작하지 못했어요: ${why}`,
+  micSilent: "마이크가 켜지지 않아요. 브라우저의 마이크 권한과 입력 장치를 확인해 주세요",
+
+  steps: {
+    think: { label: "요청을 읽고 순서를 정하는 중", done: "요청을 읽고 순서를 정함" },
+    next: { label: "결과를 보고 다음 단계를 정하는 중", done: "결과를 보고 다음 단계를 정함" },
+    retry: { label: "닿지 않는 자세를 다시 잡는 중", done: "닿지 않는 자세를 다시 잡음" },
+    lookup: { label: "명령 형식을 확인하는 중", done: "명령 형식을 확인함" },
+    aim: { label: "손 위치와 방향을 정하는 중", done: "손 위치와 방향을 정함" },
+    plan: { label: "로봇 자세를 계산하는 중", done: "로봇 자세를 계산함" },
+    pose: { label: "로봇의 현재 자세를 읽는 중", done: "로봇의 현재 자세를 읽음" },
+    write: { label: "프로그램을 작성하는 중", done: "프로그램을 작성함" },
+    check: { label: "충돌과 문법을 검사하는 중", done: "충돌과 문법을 검사함" },
+    fix: { label: "검사에서 걸린 부분을 고치는 중", done: "검사에서 걸린 부분을 고침" },
+    explain: { label: "바뀐 내용을 정리하는 중", done: "바뀐 내용을 정리함" },
+    answer: { label: "답변을 쓰는 중", done: "답변을 씀" },
+  } as Record<string, { label: string; done: string }>,
+  preparing: "준비하는 중",
+  /** the n-th look at a result */
+  nth: (n: number) => `${n}번째`,
+  /** poses being planned again */
+  poses: (n: number) => `${n}개`,
+  elapsed: (m: number, s: number) => (m ? `${m}분 ${s}초` : `${s}초`),
+  tip: "팁",
+  hints: [
+    "위치를 거리와 높이 숫자로 말해 주면 자세 계산이 빨라져요",
+    "만든 프로그램은 Program 페이지에서 바로 고칠 수 있어요",
+    '"조금 더 천천히", "두 번 반복"처럼 이어서 말하면 그 부분만 바뀌어요',
+    "부딪히는 동작은 검사에서 걸러서 다시 계획해요",
+    "손을 흔드는 동작은 한 번의 블렌드 이동으로 만들어져요",
+  ],
+
+  noKey: "AI 연결 설정이 없습니다. 관리자에게 문의하세요",
+  applied: "프로그램 트리에 반영됨",
+  openProgramFirst: "Program 페이지에서 프로그램을 먼저 열어주세요",
+  applyFailed: "프로그램 반영 실패",
+  noReply: "답변을 받지 못했어요. 다시 보내 주세요",
+  replyTimeout: "답변이 오지 않았어요. 다시 보내 주세요",
+  reverted: "요청 전 프로그램으로 되돌렸어요",
+  revertFailed: "프로그램을 되돌리지 못했어요. Program 페이지에서 확인해 주세요",
+  sendFailed: "전송 실패",
+  newChatForTask: "다른 태스크라 새 대화로 시작해요",
+  newChatForProgram: "다른 프로그램이라 새 대화로 시작해요",
+};
+
+export type Strings = typeof ko;
+
+const en: Strings = {
+  lang: "en",
+  locale: "en-US",
+
+  ready: "Ready",
+  connecting: "Connecting…",
+  history: "Previous chats",
+  newChat: "New chat",
+  updated: "The plugin was updated. Reload to open the new version.",
+  reload: "Reload",
+  noHistory: "No saved chats",
+  untitled: "(Untitled)",
+  messageCount: (n) => `${n} message${n === 1 ? "" : "s"}`,
+  deleteChat: "Delete chat",
+
+  introTitle: "What should the robot do?",
+  intro: ["Describe it in words and the program goes straight onto the ", " page. Save it on the Program page."],
+  tryThese: "Try one of these",
+  suggestions: {
+    waitLog: { label: "Wait · Log", text: "Wait 2 seconds, then write 'start' to the log" },
+    varLoop: { label: "Variable loop", text: "Set cnt to 0, then repeat 10 times adding 1 each time" },
+    subroutine: { label: "Subroutine", text: "Load a saved program as a subroutine and run it" },
+    shuttle: { label: "Repeat move", text: "Move between pin points P1 and P2, 3 times" },
+    homeWait: { label: "Home · Wait", text: "Go home first, and wait 2 seconds at the end" },
+    goal: { label: "Go to goal", text: "Load the map, initialize the position, then move to a goal" },
+    patrol: { label: "Patrol", text: "Go back and forth between two goals 5 times" },
+    dock: { label: "Docking", text: "Dock at the charging station when the job is done" },
+  },
+  inOrder: { label: "In order", text: (a, b) => `Move ${a} home, then move ${b} home` },
+  together: { label: "Together", text: (names) => `Move ${names} home at the same time` },
+  thenWork: { label: "Move, then work", text: (amr, arm) => `When ${amr} reaches its goal, move ${arm} home` },
+
+  currentPose: "Use current pose",
+  currentPoseMsg: "I moved the robot to the position I want. Read the current position (joint values and TCP pose) and use it",
+
+  message: "Message",
+  placeholder: "Describe the motion you want",
+  sendHint: "to send",
+  micHint: "hold the mic, speak, release to send",
+  newlineHint: "for a new line",
+  holdToTalk: "Hold to talk",
+  stop: "Stop",
+  send: "Send",
+
+  listening: "Listening…",
+  listeningHint: "Listening… release to finish",
+  releaseWhenDone: "Release when you are done speaking",
+  settling: "Finishing the last words…",
+  micErrors: {
+    "not-allowed": "Please allow microphone access",
+    "service-not-allowed": "Speech recognition is not available in this browser",
+    "audio-capture": "No microphone was found",
+    network: "Could not reach the speech recognition server",
+  },
+  micOpenFailed: (name) => `Could not open the microphone${name ? ` (${name})` : ""}`,
+  speechError: (code) => `Speech recognition error: ${code}`,
+  speechStartFailed: (why) => `Could not start speech recognition: ${why}`,
+  micSilent: "The microphone is not turning on. Check the browser's microphone permission and input device",
+
+  steps: {
+    think: { label: "Reading the request and planning the order", done: "Read the request and planned the order" },
+    next: { label: "Looking at the result and choosing the next step", done: "Looked at the result and chose the next step" },
+    retry: { label: "Planning the poses out of reach again", done: "Planned the poses out of reach again" },
+    lookup: { label: "Checking the command format", done: "Checked the command format" },
+    aim: { label: "Choosing the hand position and direction", done: "Chose the hand position and direction" },
+    plan: { label: "Calculating the robot pose", done: "Calculated the robot pose" },
+    pose: { label: "Reading the robot's current pose", done: "Read the robot's current pose" },
+    write: { label: "Writing the program", done: "Wrote the program" },
+    check: { label: "Checking collisions and syntax", done: "Checked collisions and syntax" },
+    fix: { label: "Fixing what the check found", done: "Fixed what the check found" },
+    explain: { label: "Summarizing what changed", done: "Summarized what changed" },
+    answer: { label: "Writing the answer", done: "Wrote the answer" },
+  },
+  preparing: "Getting ready",
+  nth: (n) => `round ${n}`,
+  poses: (n) => `${n}`,
+  elapsed: (m, s) => (m ? `${m}m ${s}s` : `${s}s`),
+  tip: "Tip",
+  hints: [
+    "Give positions as distance and height in numbers and the pose is calculated faster",
+    "You can edit the program right away on the Program page",
+    'Follow up with "a bit slower" or "repeat twice" and only that part changes',
+    "Moves that would collide are caught by the check and planned again",
+    "A waving motion is built as a single blend move",
+  ],
+
+  noKey: "The AI connection is not set up. Contact your administrator",
+  applied: "Applied to the program tree",
+  openProgramFirst: "Open a program on the Program page first",
+  applyFailed: "Could not apply the program",
+  noReply: "No answer was received. Please send it again",
+  replyTimeout: "The answer did not arrive. Please send it again",
+  reverted: "Restored the program from before the request",
+  revertFailed: "Could not restore the program. Check it on the Program page",
+  sendFailed: "Could not send",
+  newChatForTask: "Another task: starting a new chat",
+  newChatForProgram: "Another program: starting a new chat",
+};
+
+export const strings = (language: string | undefined): Strings => (language?.toLowerCase().startsWith("ko") ? ko : en);

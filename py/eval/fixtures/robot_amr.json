@@ -1,0 +1,13 @@
+{
+ "robot_model": "QD",
+ "robot_name": "QD",
+ "program_id": "",
+ "be_service": "amr",
+ "components": {
+  "QD": {
+   "be_service": "amr",
+   "axes": 0,
+   "joints": []
+  }
+ }
+}

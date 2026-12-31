@@ -1,0 +1,7 @@
+{
+  "robot_model": "C500920",
+  "urdf": "rb5_850e_7axis",
+  "components": {
+    "C500920": {"be_service": "manipulate", "axes": 7, "joints": ["base", "shoulder", "arm_angle", "elbow", "wrist1", "wrist2", "wrist3"], "tcp_joints": ["tcp_joint"]}
+  }
+}
