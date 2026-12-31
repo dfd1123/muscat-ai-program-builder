@@ -1,7 +1,7 @@
 {
   "id": "com.rainbow.ai-program",
   "name": "AI Program Builder",
-  "version": "1.1.13",
+  "version": "1.2.0",
   "minMuscatVersion": "1.0.0",
   "author": "Kim Jongwan",
   "email": "dfd1123@naver.com",
@@ -38,5 +38,5 @@
     "type": "python",
     "entry": "main.py"
   },
-  "installedSize": 31045368
+  "installedSize": 31048490
 }

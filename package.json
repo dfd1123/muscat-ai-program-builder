@@ -4,11 +4,11 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@rainbow-robotics/plugin-ui": "0.12.1"
+    "@rainbow-robotics/plugin-ui": "^0.12.5"
   },
   "devDependencies": {
-    "@rainbow-robotics/muscat-plugin-kit": "0.12.1",
-    "@rainbow-robotics/preview-host": "0.12.1",
+    "@rainbow-robotics/muscat-plugin-kit": "^0.12.5",
+    "@rainbow-robotics/preview-host": "^0.12.5",
     "@tailwindcss/vite": "^4.1.0",
     "@types/react": "^19.0.10",
     "@types/react-dom": "^19.0.4",

@@ -767,14 +767,14 @@
   resolved "https://registry.yarnpkg.com/@radix-ui/rect/-/rect-1.1.3.tgz#5a58fbae3deefb7f8cfe6ea314287d699eb694a9"
   integrity sha512-JtyZR+mqgBibTo8xea3B6ZRmzZiM/YeVBtUkas6zMuXjAlfIFIW2FgqeM9eLyvEaYX66vr6DJMK+4U6LV0KhNw==
 
-"@rainbow-robotics/muscat-plugin-kit@0.12.1":
-  version "0.12.1"
-  resolved "https://registry.yarnpkg.com/@rainbow-robotics/muscat-plugin-kit/-/muscat-plugin-kit-0.12.1.tgz#d1e3d10e72f3d7a81015302458c4c98ffab58c78"
-  integrity sha512-+lJqKczsgPCbA0HUtarnim4FytTVWXe8mqbSEw7gWjAaR66CUVGpg0LlHyzlxkQF1e1dN/A0kFCLNVNx9YeSaA==
+"@rainbow-robotics/muscat-plugin-kit@^0.12.5":
+  version "0.12.5"
+  resolved "https://registry.yarnpkg.com/@rainbow-robotics/muscat-plugin-kit/-/muscat-plugin-kit-0.12.5.tgz#088957505bc6b53cb146c4cf2e7f3313e946a10f"
+  integrity sha512-RudMagz7wYQKuAUbxJ7asNenisvTJ22TCVkw/NGYGzXqY+KG7BoAOFUx4oep0LrSbeD4vJM6SIDjJ8jI2wZ4+w==
   dependencies:
     "@modelcontextprotocol/sdk" "^1.29.0"
-    "@rainbow-robotics/plugin-ui" "0.12.1"
-    "@rainbow-robotics/preview-host" "0.12.1"
+    "@rainbow-robotics/plugin-ui" "0.12.5"
+    "@rainbow-robotics/preview-host" "0.12.5"
     "@types/react" "^19.0.10"
     postcss "^8.5.8"
     semver "^7.6.3"
@@ -784,10 +784,10 @@
   optionalDependencies:
     esbuild-wasm "^0.25.0"
 
-"@rainbow-robotics/plugin-ui@0.12.1":
-  version "0.12.1"
-  resolved "https://registry.yarnpkg.com/@rainbow-robotics/plugin-ui/-/plugin-ui-0.12.1.tgz#3ebde29724c1bfe1fecb31e6e7a2eb83802427a9"
-  integrity sha512-RsHkl7c0FJvnYyRtdaoMEe0qQP9eXD5bIg4bzewjZFdGyWZ69n6nLgrQv/y1avE9XwWjGLwn2N6mpSXzytT0TQ==
+"@rainbow-robotics/plugin-ui@0.12.5", "@rainbow-robotics/plugin-ui@^0.12.5":
+  version "0.12.5"
+  resolved "https://registry.yarnpkg.com/@rainbow-robotics/plugin-ui/-/plugin-ui-0.12.5.tgz#0bf48bf4d92969f840d7793d0c372de621750d67"
+  integrity sha512-lbqYR2bnzLiks0LCoqPxcgCGIHq3NHgyc1J1tzvPSoDSMfJuF36zb3O6XowTj3RItHbFWM0E7ZTNm9inuTljew==
   dependencies:
     "@radix-ui/react-context" "1.1.2"
     "@radix-ui/react-dialog" "^1.1.14"
@@ -807,10 +807,10 @@
     socket.io-client "^4.8.0"
     vaul "^1.1.2"
 
-"@rainbow-robotics/preview-host@0.12.1":
-  version "0.12.1"
-  resolved "https://registry.yarnpkg.com/@rainbow-robotics/preview-host/-/preview-host-0.12.1.tgz#8f90017fc861dc2d77f2b7e27a9b10c481d00a83"
-  integrity sha512-dTdOTXtofgV9+N96v1wzR1EKKpsDSQG5KH/329o72Eecs4AbLxd5umMGXWvke7PclAeiFEdU54PnY4bJh3852w==
+"@rainbow-robotics/preview-host@0.12.5", "@rainbow-robotics/preview-host@^0.12.5":
+  version "0.12.5"
+  resolved "https://registry.yarnpkg.com/@rainbow-robotics/preview-host/-/preview-host-0.12.5.tgz#421ac35c7369b3b122a5ef8018972abe87f64d56"
+  integrity sha512-oL7hP+bSl6D4KLlb0P9MXxIxUGPx46l9sttVF4magW6jyX4qS6u0JzSL5Q5+Q1rKqIQEae/dB+GVF5P5HY2hIw==
 
 "@remix-run/router@1.23.4":
   version "1.23.4"

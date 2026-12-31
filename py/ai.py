@@ -271,18 +271,42 @@ def plan_reach_tool(m: reach.Model) -> ToolParam:
 FAST_MODEL = "claude-opus-5-5"  # the one model fast mode runs on without a beta header
 
 
+_THINKS_ANYWAY: set[str] = set()  # models that refused thinking: disabled (it cannot be turned off there): asked without it
+
+
+def _thinking_off(cfg: dict) -> dict:
+    """The request's thinking setting: off on another endpoint (a local model would think aloud for minutes), unless the model refused that."""
+    off = cfg["anthropic_base_url"] and cfg.get("thinking") != "on" and cfg["model"] not in _THINKS_ANYWAY
+    return {"thinking": {"type": "disabled"}} if off else {}
+
+
+def _refused_thinking_off(e: Exception, params: dict) -> bool:
+    """A 400 for thinking: disabled (newer Claude models, behind a proxy or with the base URL set to Anthropic's): remembered per model."""
+    if "thinking" not in params or "thinking" not in str(e):
+        return False
+    _trace(f"{params.get('model')} does not take thinking: disabled: asking without it")
+    _THINKS_ANYWAY.add(params.get("model") or "")
+    return True
+
+
 @contextlib.contextmanager
 def _stream(client, **params):
-    """client.messages.stream(**params); when fast mode is out of capacity (429) this call runs at standard speed instead."""
-    try:
-        manager = client.messages.stream(**params)
-        stream = manager.__enter__()
-    except anthropic.RateLimitError:
-        if params.get("speed") != "fast":
-            raise
-        _trace("fast mode rate limit: this call at standard speed")
-        manager = client.messages.stream(**{k: v for k, v in params.items() if k != "speed"})
-        stream = manager.__enter__()
+    """client.messages.stream(**params); when fast mode is out of capacity (429) this call runs at standard speed instead,
+    and a model that does not take thinking: disabled is asked again without it."""
+    while True:
+        try:
+            manager = client.messages.stream(**params)
+            stream = manager.__enter__()
+            break
+        except anthropic.RateLimitError:
+            if params.get("speed") != "fast":
+                raise
+            _trace("fast mode rate limit: this call at standard speed")
+            del params["speed"]
+        except anthropic.BadRequestError as e:
+            if not _refused_thinking_off(e, params):
+                raise
+            del params["thinking"]
     try:
         yield stream
     finally:
@@ -486,14 +510,13 @@ class Chat:
         if not cfg["anthropic_base_url"]:
             return
         client = anthropic.Anthropic(api_key=cfg["anthropic_api_key"] or "local", base_url=cfg["anthropic_base_url"])
-        client.messages.create(
-            model=cfg["model"],
-            max_tokens=1,
-            system=self.system_prompt(),
-            tools=self.tools(),
-            messages=[{"role": "user", "content": "ping"}],
-            thinking={"type": "disabled"},
-        )
+        params: dict = dict(model=cfg["model"], max_tokens=1, system=self.system_prompt(), tools=self.tools(),
+                            messages=[{"role": "user", "content": "ping"}], **_thinking_off(cfg))
+        try:
+            client.messages.create(**params)
+        except anthropic.BadRequestError as e:
+            if not _refused_thinking_off(e, params):  # found out here, the first request does not pay for it
+                raise
 
     def last_turn(self) -> list[dict]:
         return [{"role": m["role"], "content": _plain(m["content"])} for m in self.messages[self.last_turn_start:]]
@@ -739,8 +762,6 @@ class Chat:
                 self._sent_tree = snapshot
         self.messages.append({"role": "user", "content": content})
         extra: dict = {}
-        if cfg["anthropic_base_url"] and cfg.get("thinking") != "on":
-            extra["thinking"] = {"type": "disabled"}
         if cfg.get("speed") == "fast" and cfg["model"] == FAST_MODEL and not cfg["anthropic_base_url"]:
             extra["speed"] = "fast"
         cache: dict = {}
@@ -785,6 +806,7 @@ class Chat:
                     tools=self.tools(),
                     messages=self.messages,
                     **extra,
+                    **_thinking_off(cfg),  # read per call: a model that refused it is not asked that way again
                     **cache,
                 ) as stream:
                     for event in stream:

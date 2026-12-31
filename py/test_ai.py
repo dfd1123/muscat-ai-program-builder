@@ -658,6 +658,45 @@ def test_fast_mode_falls_back_to_standard_speed_on_its_rate_limit():
             pass
 
 
+def test_a_model_that_cannot_turn_thinking_off_is_asked_without_it(monkeypatch):
+    """31 Dec 2026: with a base URL set, claude-opus-5-5 answered every request 400 '"thinking.type.disabled" is not supported for this model'."""
+    class Refused(anthropic.BadRequestError):
+        def __init__(self, text):
+            Exception.__init__(self, text)  # the SDK's own constructor wants a response
+
+    class Manager:
+        def __init__(self, params):
+            self.params = params
+        def __enter__(self):
+            return self.params
+        def __exit__(self, *exc):
+            return None
+
+    calls = []
+
+    class Client:
+        class messages:
+            @staticmethod
+            def stream(**params):
+                calls.append(params)
+                if "thinking" in params:
+                    raise Refused('"thinking.type.disabled" is not supported for this model.')
+                if params.get("max_tokens") == 0:
+                    raise Refused("max_tokens: must be at least 1")
+                return Manager(params)
+
+    monkeypatch.setattr(ai, "_THINKS_ANYWAY", set())
+    cfg = {"anthropic_base_url": "http://proxy", "thinking": "off", "model": "m"}
+    assert ai._thinking_off(cfg) == {"thinking": {"type": "disabled"}} and ai._thinking_off({**cfg, "anthropic_base_url": ""}) == {}
+    with ai._stream(Client(), model="m", **ai._thinking_off(cfg)) as got:
+        assert "thinking" not in got
+    assert len(calls) == 2 and ai._thinking_off(cfg) == {}  # remembered: the next call does not ask that way
+    assert ai._thinking_off({**cfg, "model": "local"}) == {"thinking": {"type": "disabled"}}  # another model still has it off
+    with pytest.raises(anthropic.BadRequestError):  # any other 400 is the operator's to see
+        with ai._stream(Client(), model="m", max_tokens=0):
+            pass
+
+
 def test_redundancy_index_is_the_joint_the_controller_reports_as_the_seventh_value():
     assert ai.redundancy_index({"joint_deg": [-3.99, -35.46, 4.22, -100.97, -6.32, 47.33, 23.79], "cartesian": [492.9, -350.1, -343.9, -20.5, -45.3, 48.7, 4.22]}) == 2
     assert ai.redundancy_index({"joint_deg": [0.0] * 7, "cartesian": [20, -260, -888, 0, 0, 10, 0]}) is None  # every joint 0: ambiguous
